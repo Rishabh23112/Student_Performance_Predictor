@@ -1,0 +1,23 @@
+# JavaScript / Node
+node_modules/
+dist/
+build/
+coverage/
+.npm/
+
+# Python / FastAPI
+__pycache__/
+venv/
+env/
+.env
+*.pyc
+*.pyo
+*.pyd
+
+# System
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
