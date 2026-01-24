@@ -134,6 +134,10 @@ def get_json_from_response(response) -> Dict[str, Any]:
 
 import traceback
 
+@app.get("/")
+async def root():
+    return {"message": "Adaptive AI Learning System Backend is Running!"}
+
 @app.post("/analyze-performance", response_model=AnalysisResult)
 async def analyze_performance(
     file: UploadFile = File(...),
