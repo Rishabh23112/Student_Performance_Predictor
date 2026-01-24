@@ -17,7 +17,18 @@ import {
 import { useState } from 'react';
 
 // --- CONFIG ---
-const BACKEND_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
+const getBackendUrl = () => {
+    let url = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
+    if (!url.startsWith("http")) {
+        url = `https://${url}`;
+    }
+    if (!url.includes("localhost") && !url.includes("127.0.0.1") && !url.includes("onrender.com")) {
+        url += ".onrender.com";
+    }
+    return url;
+};
+
+const BACKEND_URL = getBackendUrl();
 
 // --- COMPONENTS ---
 
