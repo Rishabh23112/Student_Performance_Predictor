@@ -381,7 +381,7 @@ const Dashboard = ({ onBack, apiKey }) => {
 
         } catch (error) {
             console.error(error);
-            alert("Error analyzing file. Please check API Key and backend connection.");
+            alert(`Error: ${error.message}\nTrying to connect to: ${BACKEND_URL}\nPlease check API Key and if Backend is running.`);
             setFile(null); // Reset
         } finally {
             setAnalyzing(false);
