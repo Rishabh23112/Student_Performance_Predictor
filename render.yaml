@@ -13,7 +13,7 @@ services:
     autoDeploy: true
 
   # Frontend Service (Static Site - Free)
-  - type: static
+  - type: web
     name: student-performance-frontend
     env: static
     region: virginia 
