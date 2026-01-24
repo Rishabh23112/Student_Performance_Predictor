@@ -6,6 +6,4 @@ python-dotenv
 pydantic
 pillow
 pymupdf
-streamlit
 requests
-python-dotenv
