@@ -1,9 +1,10 @@
 services:
-  # Backend Service
+  # Backend Service (Web Service - Free Tier)
   - type: web
     name: student-performance-backend
     env: python
-    region: oregon 
+    region: virginia
+    plan: free # Explicitly request Free plan
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn backend.main:app --host 0.0.0.0 --port 10000
     envVars:
@@ -11,13 +12,13 @@ services:
         value: 3.9.0
     autoDeploy: true
 
-  # Frontend Service
-  - type: web
+  # Frontend Service (Static Site - Free)
+  - type: static
     name: student-performance-frontend
-    env: node
-    region: oregon
+    env: static
+    region: virginia 
     buildCommand: cd frontend && npm install && npm run build
-    startCommand: cd frontend && npm run preview -- --host --port 4173
+    staticPublishPath: ./frontend/dist
     envVars:
       - key: VITE_API_URL
         fromService:
